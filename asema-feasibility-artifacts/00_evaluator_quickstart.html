@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>00 Evaluator Quickstart — AegisGraph ASEMA D2P2 | asema-feasibility-artifacts</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="00 Evaluator Quickstart — AegisGraph ASEMA D2P2" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Sanitized reproducibility artifacts for ASEMA secure messaging application assessment feasibility evidence" />
+<meta property="og:description" content="Sanitized reproducibility artifacts for ASEMA secure messaging application assessment feasibility evidence" />
+<link rel="canonical" href="https://577-industries.github.io/asema-feasibility-artifacts/00_evaluator_quickstart.html" />
+<meta property="og:url" content="https://577-industries.github.io/asema-feasibility-artifacts/00_evaluator_quickstart.html" />
+<meta property="og:site_name" content="asema-feasibility-artifacts" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="00 Evaluator Quickstart — AegisGraph ASEMA D2P2" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Sanitized reproducibility artifacts for ASEMA secure messaging application assessment feasibility evidence","headline":"00 Evaluator Quickstart — AegisGraph ASEMA D2P2","url":"https://577-industries.github.io/asema-feasibility-artifacts/00_evaluator_quickstart.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/asema-feasibility-artifacts/assets/css/style.css?v=1b2e38b014e75d9d3570bb602e9ef2d901fd2ea3">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/asema-feasibility-artifacts/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://577-industries.github.io/asema-feasibility-artifacts/">asema-feasibility-artifacts</a></h1>
+      
+
+      <h1 id="00-evaluator-quickstart--aegisgraph-asema-d2p2">00 Evaluator Quickstart — AegisGraph ASEMA D2P2</h1>
+
+<p><strong>Tag:</strong> <code class="language-plaintext highlighter-rouge">v1.0.0-asema-dp2-feasibility</code> · <strong>License:</strong> Apache-2.0 · <strong>Reviewer reproduction target:</strong> ≤ 5 minutes warm, ≤ 1 hour cold</p>
+
+<h2 id="1-verify-the-release">1. Verify the release</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/577-Industries/asema-feasibility-artifacts
+<span class="nb">cd </span>asema-feasibility-artifacts
+git checkout v1.0.0-asema-dp2-feasibility
+<span class="nb">sha256sum</span> <span class="nt">-c</span> evidence/checksums.sha256              <span class="c"># all entries OK</span>
+node evidence/validate-evidence.mjs                  <span class="c"># safety_scan: passed</span>
+node evidence/validate-cetm.mjs evidence/cetm.json   <span class="c"># issues_count: 0, total_claims: 82</span>
+</code></pre></div></div>
+
+<h2 id="2-reproduce-the-engineering-platform-full-reproduction">2. Reproduce the engineering platform (full reproduction)</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/577Industries/aegisgraph
+<span class="nb">cd </span>aegisgraph
+git checkout v1.0.0-tier3-research                   <span class="c"># tag SHA: d91c1df6e9d6849060388949c6e0202f1aef1e5c</span>
+devcontainer up                                       <span class="c"># pinned: Python 3.11.9, Clang 18, JDK 21, CodeQL 2.20.6, Semgrep 1.86.0, Go 1.22.5, Rust 1.79.0, NDK r26d</span>
+make tooling-strict
+python3 <span class="nt">-m</span> pytest <span class="nt">-q</span>                                 <span class="c"># expect 1030 passed, 19 skipped</span>
+python3 <span class="nt">-m</span> aegisgraph.cli validate                   <span class="c"># validate evidence records</span>
+python3 <span class="nt">-m</span> validator.cli sanitize-check exports/public-sanitized   <span class="c"># exit 0</span>
+</code></pre></div></div>
+
+<h2 id="3-what-the-artifacts-cover">3. What the artifacts cover</h2>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">evidence/aegisgraph-v0.3-evidence.json</code> / <code class="language-plaintext highlighter-rouge">v0.4</code> / <code class="language-plaintext highlighter-rouge">v1.0</code> — release scope, score model, 2 pinned targets, 6 graph threads, 12 recommendations, 7-tool SOTA matrix, cross-target candidates (1 validated), m14 demo dryrun summary</li>
+  <li><code class="language-plaintext highlighter-rouge">evidence/cetm.json</code> — 82-claim CETM (53 A / 8 E / 21 P / 0 forbidden-I)</li>
+  <li><code class="language-plaintext highlighter-rouge">evidence/checksums.sha256</code> — SHA-256 integrity for every artifact in this release</li>
+  <li><code class="language-plaintext highlighter-rouge">figures/F1–F22</code> — 22 architecture, lifecycle, evidence-flow, SOTA, and engine-detail diagrams</li>
+  <li><code class="language-plaintext highlighter-rouge">polydiff_regression_report.sanitized.json</code> / <code class="language-plaintext highlighter-rouge">.v1.0.json</code> — 8 historical CVE rediscoveries across 6 parser families (v2.0 fact-vector schema envelope)</li>
+  <li><code class="language-plaintext highlighter-rouge">reports/traceability_matrix.{json,md}</code> — 75-row traceability matrix (66 v0.4 rows + 9 v1.0 engine rows)</li>
+  <li><code class="language-plaintext highlighter-rouge">baseline-tool-delta/</code> — honest CodeQL/Semgrep/MobSF vs AegisGraph capability comparison with <code class="language-plaintext highlighter-rouge">MOBSF-LIMITED.md</code> honesty markers</li>
+  <li><code class="language-plaintext highlighter-rouge">EXCLUSIONS.md</code> — what’s intentionally NOT in the release (crash bytes, raw target source, engineering-private artifacts)</li>
+  <li><code class="language-plaintext highlighter-rouge">RELEASE_NOTES.md</code> — full v0.3 → v0.4 → v1.0 changelog</li>
+  <li><code class="language-plaintext highlighter-rouge">LICENSE</code> — Apache-2.0</li>
+  <li><code class="language-plaintext highlighter-rouge">manifest.json</code> — sanitized public-export manifest; <code class="language-plaintext highlighter-rouge">release.version: v1.0</code>, <code class="language-plaintext highlighter-rouge">release_authorized: true</code>, <code class="language-plaintext highlighter-rouge">safety_posture: sanitized_candidate</code></li>
+</ul>
+
+<h2 id="4-whats-not-in-this-release-by-design">4. What’s NOT in this release (by design)</h2>
+
+<ul>
+  <li>Crash-triggering input bytes (only SHA-256 hashes + structure references)</li>
+  <li>Pre-disclosure findings outside disclosure-policy authorization (disclosure ledger is currently empty pending counsel review T-M1.4 / T-M1.5)</li>
+  <li>Raw target source code (Signal Android, Element X Android, matrix-rust-sdk — all public on their own GitHub repos)</li>
+  <li>Live target probes or production-app traces</li>
+  <li>Engineering-private CodeQL queries + Semgrep rules; SARIF result bodies stay engineering-side</li>
+  <li>Embargoed disclosure records (<code class="language-plaintext highlighter-rouge">claim_state == "reviewed_embargoed"</code>)</li>
+  <li>Source snippets longer than 256 chars; attacker URLs / payloads inside cross-target candidates</li>
+</ul>
+
+<h2 id="5-for-reviewers-verifying-the-asema-d2p2-proposal">5. For reviewers verifying the ASEMA D2P2 proposal</h2>
+
+<ul>
+  <li><strong>Six-engine ensemble</strong>: PolyDiff Extended, HarnessGen, InvariantCheck, CrossSMA, DynamicProbe (option period), Coordinated Disclosure — see <code class="language-plaintext highlighter-rouge">figures/F15-engine-architecture.png</code> and <code class="language-plaintext highlighter-rouge">figures/F16-discovery-loop.png</code></li>
+  <li><strong>Engine evidence anchored</strong>: all six engines have evidence files in <code class="language-plaintext highlighter-rouge">evidence/aegisgraph-v1.0-evidence.json</code> and the corresponding CETM <code class="language-plaintext highlighter-rouge">C-ENG-*</code> / <code class="language-plaintext highlighter-rouge">C-NEW-*</code> claims</li>
+  <li><strong>CETM claim verification</strong>: every status-A claim has its <code class="language-plaintext highlighter-rouge">evidence_artifact</code> path resolve on disk; <code class="language-plaintext highlighter-rouge">validate-cetm.mjs</code> enforces</li>
+  <li><strong>Engineering tip</strong>: <code class="language-plaintext highlighter-rouge">stream/integration</code> at commit <code class="language-plaintext highlighter-rouge">d91c1df6</code> (= the v1.0.0-tier3-research tag), 1030 tests passing</li>
+  <li><strong>Cross-target validated cell</strong>: <code class="language-plaintext highlighter-rouge">AG-XSMA-VALIDATED-SIG-GP-001-ELX</code> is the 1 of 24 cells confirmed <code class="language-plaintext highlighter-rouge">confirmed_reachable</code></li>
+</ul>
+
+<h2 id="6-disclosure-posture">6. Disclosure posture</h2>
+
+<ul>
+  <li>Coordinated-disclosure pipeline (Engine 6) is fully scaffolded; ledger is empty pending counsel review (T-M1.4 / T-M1.5)</li>
+  <li>Recommended first-disclosure target: libwebp upstream via Chrome CNA (per ADR-0006 Option A)</li>
+  <li>90-day embargo policy (CERT/CC-style); day-7/14/30/60/90 boundary issues auto-fired by <code class="language-plaintext highlighter-rouge">.github/workflows/embargo-tick.yml</code> in the engineering repo</li>
+</ul>
+
+<h2 id="7-questions--contact">7. Questions / contact</h2>
+
+<ul>
+  <li>Engineering issues: https://github.com/577Industries/aegisgraph/issues</li>
+  <li>Disclosure policy: see <code class="language-plaintext highlighter-rouge">aegisgraph/disclosure/policy.md</code> in the engineering repo</li>
+  <li>Proposal evaluation: via DARPA SBIR ASEMA topic HR0011SB20254-12</li>
+</ul>
+
+
+      
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/577-Industries/asema-feasibility-artifacts/edit/main/docs/00_evaluator_quickstart.md">Improve this page</a>.
+      </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

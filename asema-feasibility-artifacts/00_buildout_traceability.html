@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>00 Buildout Traceability | asema-feasibility-artifacts</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="00 Buildout Traceability" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Sanitized reproducibility artifacts for ASEMA secure messaging application assessment feasibility evidence" />
+<meta property="og:description" content="Sanitized reproducibility artifacts for ASEMA secure messaging application assessment feasibility evidence" />
+<link rel="canonical" href="https://577-industries.github.io/asema-feasibility-artifacts/00_buildout_traceability.html" />
+<meta property="og:url" content="https://577-industries.github.io/asema-feasibility-artifacts/00_buildout_traceability.html" />
+<meta property="og:site_name" content="asema-feasibility-artifacts" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="00 Buildout Traceability" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Sanitized reproducibility artifacts for ASEMA secure messaging application assessment feasibility evidence","headline":"00 Buildout Traceability","url":"https://577-industries.github.io/asema-feasibility-artifacts/00_buildout_traceability.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/asema-feasibility-artifacts/assets/css/style.css?v=1b2e38b014e75d9d3570bb602e9ef2d901fd2ea3">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/asema-feasibility-artifacts/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://577-industries.github.io/asema-feasibility-artifacts/">asema-feasibility-artifacts</a></h1>
+      
+
+      <h1 id="00-buildout-traceability">00 Buildout Traceability</h1>
+
+<p>Traceability from the Phase-I buildout plan to schemas, scripts, evidence IDs, tests, and release gates.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Source Section</th>
+      <th>Evidence</th>
+      <th>Deliverable</th>
+      <th>Script/Test</th>
+      <th>Gate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3 Safety</td>
+      <td>EVID-SAFETY-001</td>
+      <td>claim discipline docs</td>
+      <td>validate_claim_states.py</td>
+      <td>zero violations</td>
+    </tr>
+    <tr>
+      <td>9 Evidence Ledger</td>
+      <td>EVID-LEDGER-001</td>
+      <td>public_ledger.jsonl</td>
+      <td>verify_public_package.py</td>
+      <td>hash refs pass</td>
+    </tr>
+    <tr>
+      <td>11 Graph Model</td>
+      <td>EVID-GRAPH-001</td>
+      <td>nodes.jsonl / edges.jsonl</td>
+      <td>test_graph_evidence_refs.py</td>
+      <td>&gt;=98% coverage</td>
+    </tr>
+    <tr>
+      <td>15 Synthetic Target</td>
+      <td>EVID-SYNTH-001</td>
+      <td>AegisSMA-Lab traces</td>
+      <td>run_smabench_synthetic.py</td>
+      <td>deterministic repeat</td>
+    </tr>
+    <tr>
+      <td>20 SOTA</td>
+      <td>EVID-SOTA-001</td>
+      <td>SOTA packet</td>
+      <td>verify_public_package.py</td>
+      <td>composition claim present</td>
+    </tr>
+  </tbody>
+</table>
+
+
+      
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/577-Industries/asema-feasibility-artifacts/edit/main/docs/00_buildout_traceability.md">Improve this page</a>.
+      </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>
